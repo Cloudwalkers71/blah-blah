@@ -1,0 +1,39 @@
+<resources>
+    <string name="app_name">GlossKey</string>
+    <string name="ime_label">GlossKey</string>
+    <string name="ime_subtype_en">English</string>
+    <string name="ime_subtype_ne">Nepali (नेपाली)</string>
+    <string name="ime_subtype_es">Spanish (Español)</string>
+    <string name="ime_subtype_fr">French (Français)</string>
+    <string name="ime_subtype_de">German (Deutsch)</string>
+    <string name="ime_subtype_hi">Hindi (हिन्दी)</string>
+
+    <string name="tab_try">Try</string>
+    <string name="tab_studio">Studio</string>
+    <string name="tab_clipboard">Clipboard</string>
+
+    <string name="cd_app_logo">GlossKey logo</string>
+    <string name="cd_voice_typing">Voice typing</string>
+    <string name="cd_emoji_picker">Emoji picker</string>
+    <string name="cd_backspace">Backspace</string>
+    <string name="cd_shift">Shift</string>
+    <string name="cd_enter">Enter</string>
+    <string name="cd_language_switch">Switch language</string>
+    <string name="cd_close_panel">Close panel</string>
+    <string name="cd_pin_clip">Pin clip</string>
+    <string name="cd_copy_clip">Copy clip</string>
+    <string name="cd_insert_clip">Insert into test bar</string>
+    <string name="cd_delete_clip">Delete clip</string>
+    <string name="cd_clear_test">Clear text</string>
+    <string name="cd_clipboard_paste">Paste clipboard</string>
+    <string name="cd_toolbar_toggle">Toggle tools and suggestions</string>
+    <string name="cd_theme_cycle">Switch glass tint theme</string>
+    <string name="cd_open_studio">Open keyboard studio</string>
+
+    <string name="error_no_speech_service">Speech recognition is unavailable on this device.</string>
+    <string name="error_mic_permission">Microphone permission is needed for voice typing.</string>
+    <string name="error_font_invalid">Selected file is not a valid TTF or OTF font.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_sign_out">Sign out</string>
+    <string name="guest_mode_label">Guest Mode (Local only)</string>
+</resources>

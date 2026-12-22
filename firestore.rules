@@ -1,0 +1,68 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidClipboardItem(data) {
+      return data.userId is string &&
+             data.userId.size() >= 1 &&
+             data.userId.size() <= 128 &&
+             data.text is string &&
+             data.text.size() >= 1 &&
+             data.text.size() <= 10000 &&
+             data.pinned is bool &&
+             data.sourceDevice is string &&
+             data.sourceDevice.size() >= 1 &&
+             data.sourceDevice.size() <= 120 &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/clipboard/{clipId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(clipId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(clipId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll(['userId', 'text', 'pinned', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'text', 'pinned', 'sourceDevice', 'createdAt', 'updatedAt']) &&
+                       isValidClipboardItem(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(clipId) &&
+                       isValidClipboardItem(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['text', 'pinned', 'sourceDevice', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(clipId);
+    }
+  }
+}

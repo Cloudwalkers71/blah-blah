@@ -1,0 +1,46 @@
+{
+  "entities": {
+    "ClipboardItem": {
+      "title": "ClipboardItem",
+      "description": "Synced clipboard snippet belonging to an authenticated Google user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the /users/{userId} path."
+        },
+        "text": {
+          "type": "string",
+          "description": "Copied text snippet (1..10000 characters)."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the snippet is pinned to the top of the clipboard."
+        },
+        "sourceDevice": {
+          "type": "string",
+          "description": "Short label of the device that created or updated the clip (1..120 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "text", "pinned", "sourceDevice", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/clipboard/{clipId}": {
+      "schema": {
+        "$ref": "#/entities/ClipboardItem"
+      },
+      "description": "Private cloud-synced clipboard items scoped per authenticated user."
+    }
+  }
+}
